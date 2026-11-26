@@ -93,15 +93,17 @@ nav a:hover { text-decoration: underline; text-underline-offset: .23em; }
 .story { max-width: var(--reading); }
 .prose { font-size: 1.1rem; overflow-wrap: anywhere; }
 .in-text-photo { display: block; }
-article .in-text-photo { aspect-ratio: 1; }
+article .in-text-photo { overflow: hidden; border-radius: var(--radius); }
+article .in-text-photo > img { width: 100%; height: auto; aspect-ratio: auto 1 / 1; }
+article .in-text-photo[data-portrait] > img { aspect-ratio: 1; object-fit: cover; }
 @keyframes article-photo-pan {
   from { object-position: 50% 0%; }
   to { object-position: 50% 100%; }
 }
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    article .in-text-photo { view-timeline-name: --article-photo; }
-    article .in-text-photo > img {
+    article .in-text-photo[data-portrait] { view-timeline-name: --article-photo; }
+    article .in-text-photo[data-portrait] > img {
       animation: article-photo-pan 1ms ease-in-out both;
       animation-timeline: --article-photo;
       animation-range: cover 15% cover 85%;

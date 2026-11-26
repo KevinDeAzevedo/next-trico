@@ -6,6 +6,7 @@ import rehypeRaw from 'rehype-raw';
 import rehypeSanitize from 'rehype-sanitize';
 import { rehypeContentAnchors } from '@/lib/content-anchors';
 import { Share } from './story-actions';
+import { ArticlePhoto } from './article-photo';
 import { mediaUrl, strapiUrl } from '@/lib/strapi';
 import { articleSchema, site } from '@/lib/seo';
 import { countryPath } from '@/lib/routes';
@@ -73,13 +74,20 @@ function contentUrl(url) {
   return url.startsWith('/uploads/') ? strapiUrl + url : defaultUrlTransform(url);
 }
 
-export function RichText({ content }) {
+export function RichText({ content, article = false }) {
   if (typeof content !== 'string') return null;
   // Legacy MDX uses standalone breaks before lists and headings. Start a new
   // Markdown block there so the HTML parser does not swallow the next lines.
   const markdown = content.replace(/^ {0,3}<br[ \t]*\/?>[ \t]*(?=\r?\n[ \t]*(?:[-+*]|#{1,6})[ \t])/gim, '');
   return <div className="prose"><Markdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeRaw, rehypeSanitize, rehypeContentAnchors]} urlTransform={contentUrl} components={{
-    img: ({ src, alt, title }) => src ? <Photo src={src} alt={alt || title || ''} sizes="(max-width: 760px) 94vw, 720px" className="in-text-photo" as="span" /> : null,
+    img: ({ src, alt, title }) => {
+      if (!src) return null;
+      const description = alt || title || '';
+      if (article) {
+        return <ArticlePhoto key={src} src={src} alt={description} optimizable={src.startsWith('/') || src.startsWith(strapiUrl + '/uploads/')} />;
+      }
+      return <Photo src={src} alt={description} sizes="(max-width: 760px) 94vw, 720px" className="in-text-photo" as="span" />;
+    },
   }}>{markdown}</Markdown></div>;
 }
 
@@ -92,7 +100,7 @@ export function Story({ item, path, crumbs, share = false, children }) {
     </Heading>
     <div className="wrap story">
       {children}
-      <RichText content={item.content} />
+      <RichText content={item.content} article />
       {!!photos.length && <section className="gallery" aria-label="Galerie photo">{photos.map((photo) => {
         const url = mediaUrl(photo);
         return url && <a key={photo.id || url} href={url} target="_blank" rel="noreferrer" aria-label={photo.alternativeText || 'Agrandir la photo'}><Photo media={photo} sizes="(max-width: 600px) 90vw, 360px" /></a>;
