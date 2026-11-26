@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { CookieConsent } from '@/components/cookie-consent';
+import { JournalDisclosure } from '@/components/journal-disclosure';
 import { cms, countryPath } from '@/lib/routes';
 import { collection } from '@/lib/strapi';
 import { indexable, site, siteName } from '@/lib/seo';
@@ -21,8 +22,8 @@ const links = [
   ['/contact', 'Nous écrire'],
 ];
 
-function JournalMenu({ countries }) {
-  return <details className="journal-menu">
+function JournalMenu({ countries, hover }) {
+  return <JournalDisclosure hover={hover}>
     <summary>
       Carnet de route
       <svg className="journal-chevron" aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
@@ -33,7 +34,7 @@ function JournalMenu({ countries }) {
       <li><a href="/carnet-de-route">Tous les carnets</a></li>
       {countries.map(({ name, slug }) => <li key={slug}><a href={countryPath(slug)}>{name}</a></li>)}
     </ul>
-  </details>;
+  </JournalDisclosure>;
 }
 
 const socialLinks = [
@@ -58,7 +59,7 @@ export default async function Layout({ children }) {
     <header className="site-header">
       <div className="wrap nav-row">
         <Link className="brand" href="/" aria-label="Trico on the Road, accueil"><img src="/logo-trico.svg" alt="" width="52" height="52" /><span>Trico on<br />the Road</span></Link>
-        <nav aria-label="Navigation principale" className="desktop-nav"><JournalMenu countries={destinations} />{links.slice(1).map(([href, name]) => <Link key={href} href={href}>{name}</Link>)}</nav>
+        <nav aria-label="Navigation principale" className="desktop-nav"><JournalMenu countries={destinations} hover />{links.slice(1).map(([href, name]) => <Link key={href} href={href}>{name}</Link>)}</nav>
         <div className="header-actions">
           <SocialLinks />
           <details className="mobile-nav">
