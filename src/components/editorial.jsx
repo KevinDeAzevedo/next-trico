@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import { ProgressiveImage } from './progressive-image';
 import Link from 'next/link';
 import Markdown, { defaultUrlTransform } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
@@ -17,7 +17,7 @@ export function Photo({ media, src, alt, priority = false, sizes = '(max-width: 
   if (!url) return null;
   const optimizable = url.startsWith('/') || url.startsWith(strapiUrl + '/uploads/');
   const aspectRatio = fit === 'contain' && item?.width > 0 && item?.height > 0 ? `${item.width} / ${item.height}` : undefined;
-  return <Wrapper className={'photo ' + className} style={{ aspectRatio }}><Image src={url} alt={alt ?? item?.alternativeText ?? ''} fill sizes={sizes} preload={priority} unoptimized={!optimizable} style={fit === 'contain' ? { objectFit: 'contain' } : undefined} /></Wrapper>;
+  return <Wrapper className={'photo ' + className} style={{ aspectRatio }}><ProgressiveImage key={url} src={url} alt={alt ?? item?.alternativeText ?? ''} fill sizes={sizes} preload={priority} unoptimized={!optimizable} style={fit === 'contain' ? { objectFit: 'contain' } : undefined} /></Wrapper>;
 }
 
 export function ButtonLink({ href, children, className = '' }) {
