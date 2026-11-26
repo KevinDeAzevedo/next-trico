@@ -46,9 +46,8 @@ nav a:hover { text-decoration: underline; text-underline-offset: .23em; }
 .button:hover { filter: brightness(1.12); text-decoration: underline; text-underline-offset: .2em; }
 .news-strip { background: var(--sun); }
 .news-strip a { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem 1rem; min-height: 50px; padding-block: .6rem; text-decoration: none; }
-.news-strip a:hover span:nth-child(2) { text-decoration: underline; }
+.news-strip a:hover > span { text-decoration: underline; }
 .news-strip strong { text-transform: uppercase; font-size: .73rem; letter-spacing: .1em; }
-.news-strip span:last-child { margin-left: auto; }
 .section-title { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .65rem 2rem; margin-bottom: 1.6rem; }
 .text-link { display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; font-weight: 800; text-underline-offset: .25em; }
 .card-grid, .country-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(.75rem, 2.6vw, 1.8rem); }

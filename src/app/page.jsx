@@ -26,7 +26,7 @@ export default async function Home() {
         <ButtonLink href="/carnet-de-route">Explorer le carnet de route</ButtonLink>
       </div>
     </section>
-    {latestNews && <div className="news-strip"><div className="wrap"><Link href={newsPath(latestNews.id)}><strong>Breaking News</strong><span>{latestNews.title}</span><span aria-hidden="true">↗</span></Link></div></div>}
+    {latestNews && <div className="news-strip"><div className="wrap"><Link href={newsPath(latestNews.id)}><strong>Breaking News</strong><span>{latestNews.title}<span aria-hidden="true">&nbsp;↗</span></span></Link></div></div>}
     <section className="wrap section-space">
       <SectionTitle title="Les derniers articles" link="/carnet-de-route" action="Tout le carnet" />
       <Cards items={stories.filter((item) => item.country?.data?.slug)} makeHref={(item) => locationPath(item.country.data.slug, item.slug)} />
