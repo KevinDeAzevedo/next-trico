@@ -1,5 +1,7 @@
 import Link from 'next/link';
 import { CookieConsent } from '@/components/cookie-consent';
+import { cms, countryPath } from '@/lib/routes';
+import { collection } from '@/lib/strapi';
 import { indexable, site, siteName } from '@/lib/seo';
 import './theme.css';
 import './globals.css';
@@ -19,6 +21,21 @@ const links = [
   ['/contact', 'Nous écrire'],
 ];
 
+function JournalMenu({ countries }) {
+  return <details className="journal-menu">
+    <summary>
+      Carnet de route
+      <svg className="journal-chevron" aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+        <path d="m4 6 4 4 4-4" />
+      </svg>
+    </summary>
+    <ul className="journal-menu-list">
+      <li><a href="/carnet-de-route">Tous les carnets</a></li>
+      {countries.map(({ name, slug }) => <li key={slug}><a href={countryPath(slug)}>{name}</a></li>)}
+    </ul>
+  </details>;
+}
+
 const socialLinks = [
   ['Instagram', 'https://www.instagram.com/trico_ontheroad/', '/social/instagram.svg'],
   ['TikTok', 'https://www.tiktok.com/@trico_ontheroad', '/social/tiktok.svg'],
@@ -32,19 +49,21 @@ function SocialLinks() {
   ))}</div>;
 }
 
-export default function Layout({ children }) {
+export default async function Layout({ children }) {
+  const countries = await collection(cms.countries).catch(() => []);
+  const destinations = countries.filter(({ name, slug }) => name && slug);
   const gtmId = process.env.GTM?.trim();
   return <html lang="fr"><body>
     <a href="#contenu" className="skip-link">Aller au contenu</a>
     <header className="site-header">
       <div className="wrap nav-row">
         <Link className="brand" href="/" aria-label="Trico on the Road, accueil"><img src="/logo-trico.svg" alt="" width="52" height="52" /><span>Trico on<br />the Road</span></Link>
-        <nav aria-label="Navigation principale" className="desktop-nav">{links.map(([href, name]) => <Link key={href} href={href}>{name}</Link>)}</nav>
+        <nav aria-label="Navigation principale" className="desktop-nav"><JournalMenu countries={destinations} />{links.slice(1).map(([href, name]) => <Link key={href} href={href}>{name}</Link>)}</nav>
         <div className="header-actions">
           <SocialLinks />
           <details className="mobile-nav">
             <summary>Menu <span aria-hidden="true">☰</span></summary>
-            <nav aria-label="Navigation mobile">{links.map(([href, name]) => <a key={href} href={href}>{name}</a>)}</nav>
+            <nav aria-label="Navigation mobile"><JournalMenu countries={destinations} />{links.slice(1).map(([href, name]) => <a key={href} href={href}>{name}</a>)}</nav>
           </details>
         </div>
       </div>
