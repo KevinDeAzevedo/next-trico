@@ -1,0 +1,26 @@
+@font-face {
+  font-family: Satoshi;
+  src: url('/satoshi.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 300 900;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --ink: #13241d;
+  --sun: #f2e8b5;
+  --paper: #f9f8f6;
+  --white: #fff;
+  --muted: #46584e;
+  --line: #d8dbd3;
+  --forest: #20372d;
+  --veil: #0a170fcf;
+  --font-body: Satoshi, system-ui, sans-serif;
+  --font-display: Georgia, 'Times New Roman', serif;
+  --measure: 72rem;
+  --reading: 46rem;
+  --gutter: clamp(1.15rem, 5vw, 4rem);
+  --section-space: clamp(3rem, 8vw, 7rem);
+  --radius: .4rem;
+}

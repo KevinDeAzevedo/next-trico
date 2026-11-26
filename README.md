@@ -1,38 +1,34 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Trico on the Road 2027
 
-## Getting Started
+Front Next.js dynamique pour le site de voyage Trico on the Road. Les rubriques et articles sont alimentés par le Strapi existant.
 
-First, run the development server:
+## Démarrer
 
-```bash
+Utiliser Node.js 20.9 ou supérieur.
+
+```sh
+npm ci
+cp .env.example .env.local
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Renseigner `STRAPI_TOKEN` dans `.env.local` avec un jeton de lecture. `STRAPI_FORM_TOKEN` doit avoir le droit de créer des entrées dans `forms` pour activer l’envoi. Ouvrir `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Production
 
-[API routes](https://nextjs.org/docs/api-routes/introduction) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.js`.
+```sh
+npm run build
+npm run start
+```
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/api-routes/introduction) instead of React pages.
+Configurer `SITE_URL` avec le domaine canonique. Définir `SITE_INDEXABLE=true` au moment du build et au démarrage sur le domaine public. Laisser cette variable à `false` sur les aperçus.
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+## Repères
 
-## Learn More
+- `src/app/theme.css` centralise la palette, les polices et les dimensions typographiques.
+- `ROUTES.md` documente les chemins publics et les appels au CMS.
+- `AGENTS.md` conserve les conventions essentielles du projet.
 
-To learn more about Next.js, take a look at the following resources:
+### Références de design
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+[Sidetracked](https://www.sidetracked.com/) pour la place donnée aux photos de voyage et [Kinfolk](https://www.kinfolk.com/) pour la typographie et la composition éditoriale. Les principes de [Google Search Central sur l’indexation mobile](https://developers.google.com/search/docs/crawling-indexing/mobile/mobile-sites-mobile-first-indexing) guident la parité du contenu.

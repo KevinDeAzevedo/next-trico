@@ -1,7 +1,1 @@
-{
-  "compilerOptions": {
-    "paths": {
-      "@/*": ["./src/app/*"]
-    }
-  }
-}
+{"compilerOptions":{"paths":{"@/*":["./src/*"]}}}

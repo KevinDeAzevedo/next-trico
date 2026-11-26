@@ -1,19 +1,5 @@
-'use client';
-
-function handleClick(e) {
-  e.preventDefault();
-  window.location.href = '/';
-}
+import Link from 'next/link';
 
 export default function NotFound() {
-  return (
-    <main className="not-found">
-      <h1>
-        <span>404</span>La page demandée est introuvable 😢
-      </h1>
-      <a href="/" onClick={handleClick}>
-        Retour à l&apos;Accueil
-      </a>
-    </main>
-  );
+  return <section className="wrap page-heading"><p className="eyebrow">Page introuvable</p><h1>Un détour de trop ?</h1><Link className="button button-dark" href="/">Retour à l’accueil</Link></section>;
 }
