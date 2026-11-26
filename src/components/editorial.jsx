@@ -108,5 +108,10 @@ export function Story({ item, path, crumbs, share = false, children }) {
       {share && <Share title={item.title} url={site + path} />}
       <Link className="text-link" href={crumbs.at(-1)[1]}>← {crumbs.at(-1)[0]}</Link>
     </div>
+    <a className="back-to-top" href="#top" aria-label="Retour en haut de la page" title="Retour en haut">
+      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M12 19V5m-6 6 6-6 6 6" />
+      </svg>
+    </a>
   </article>;
 }

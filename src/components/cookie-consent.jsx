@@ -34,9 +34,10 @@ function subscribe(update) {
 }
 
 export function CookieConsent({ gtmId }) {
-  const consent = useSyncExternalStore(subscribe, getConsent, () => null);
+  const consent = useSyncExternalStore(subscribe, getConsent, () => undefined);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [error, setError] = useState(false);
+  const isOpen = consent !== undefined && (consent === null || settingsOpen);
 
   function choose(value) {
     try {
@@ -57,10 +58,10 @@ export function CookieConsent({ gtmId }) {
   }
 
   return <>
-    <button className="cookie-settings" type="button" onClick={() => setSettingsOpen(true)} aria-controls="cookie-notice" aria-expanded={consent === null || settingsOpen}>
+    <button className="cookie-settings" type="button" onClick={() => setSettingsOpen(true)} aria-controls="cookie-notice" aria-expanded={isOpen}>
       Gérer les cookies
     </button>
-    <section id="cookie-notice" className="cookie-notice" aria-labelledby="cookie-notice-title" hidden={consent !== null && !settingsOpen}>
+    <section id="cookie-notice" className="cookie-notice" aria-labelledby="cookie-notice-title" hidden={!isOpen}>
       <div className="cookie-notice-copy">
         <h2 id="cookie-notice-title">
           <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
