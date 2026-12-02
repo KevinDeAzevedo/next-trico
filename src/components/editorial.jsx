@@ -92,10 +92,10 @@ export function RichText({ content, article = false }) {
 }
 
 export function Story({ item, path, crumbs, share = false, children }) {
-  const photos = item.slideshow?.data || [];
+  const photos = item.slideshow || [];
   return <article>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema(item, path, crumbs)).replace(/</g, '\\u003c') }} />
-    <Heading title={item.title} intro={item.intro} cover={item.cover?.data} crumbs={crumbs}>
+    <Heading title={item.title} intro={item.intro} cover={item.cover} crumbs={crumbs}>
       <DateLabel value={item.date || item.publishedAt} />
     </Heading>
     <div className="wrap story">

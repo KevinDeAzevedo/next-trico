@@ -10,10 +10,11 @@ export const cms = {
   latest: '/api/locations?sort=createdAt:desc&pagination[limit]=2&populate=*',
   locations: '/api/locations?populate=country',
   news: '/api/news?sort=publishedAt:desc&populate=*',
-  country: (slug) => '/api/slugify/slugs/country/' + encodeURIComponent(slug) + '?populate=deep,3',
-  location: (slug) => '/api/slugify/slugs/location/' + encodeURIComponent(slug) + '?populate=*',
-  article: (slug) => '/api/slugify/slugs/article/' + encodeURIComponent(slug) + '?populate=*',
-  newsItem: (id) => '/api/news/' + encodeURIComponent(id) + '?populate=*',
+  country: (slug) => '/api/countries?filters[slug][$eq]=' + encodeURIComponent(slug) + '&populate[cover]=true&populate[seo]=true&populate[locations][populate][cover]=true',
+  location: (slug) => '/api/locations?filters[slug][$eq]=' + encodeURIComponent(slug) + '&populate=*',
+  article: (slug) => '/api/articles?filters[slug][$eq]=' + encodeURIComponent(slug) + '&populate=*',
+  // News URLs keep the numeric id; Strapi 5 single routes expect a documentId, so filter on id.
+  newsItem: (id) => '/api/news?filters[id][$eq]=' + encodeURIComponent(id) + '&populate=*',
   form: '/api/forms',
 };
 

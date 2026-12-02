@@ -29,7 +29,7 @@ export default async function Home() {
     {latestNews && <div className="news-strip"><div className="wrap"><Link href={newsPath(latestNews.id)}><strong>Breaking News</strong><span>{latestNews.title}<span aria-hidden="true">&nbsp;↗</span></span></Link></div></div>}
     <section className="wrap section-space">
       <SectionTitle title="Les derniers articles" link="/carnet-de-route" action="Tout le carnet" />
-      <Cards items={stories.filter((item) => item.country?.data?.slug)} makeHref={(item) => locationPath(item.country.data.slug, item.slug)} />
+      <Cards items={stories.filter((item) => item.country?.slug)} makeHref={(item) => locationPath(item.country.slug, item.slug)} />
     </section>
     <section className="destination-section"><div className="wrap section-space" id="list">
       <SectionTitle title="Carnet de route" link="/carnet-de-route" action="Toutes les destinations" />

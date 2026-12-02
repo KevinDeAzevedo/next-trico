@@ -9,6 +9,6 @@ export async function generateMetadata() {
 
 export default async function Van() {
   const [page, articles] = await Promise.all([entry(cms.van), collection(cms.articles)]);
-  return <><Heading title={page.title || 'Le van Trico'} intro={page.intro} cover={page.image?.data} coverFit="contain" />
+  return <><Heading title={page.title || 'Le van Trico'} intro={page.intro} cover={page.image} coverFit="contain" />
     <section className="wrap listing" id="list"><SectionTitle title="Aménager son van" /><Cards items={articles} makeHref={(item) => articlePath(item.slug)} /></section></>;
 }

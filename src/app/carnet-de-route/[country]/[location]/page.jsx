@@ -15,7 +15,7 @@ export async function generateMetadata({ params }) {
 
 export default async function Location({ params }) {
   const { item, path } = await loadLocation(params);
-  const country = item.country.data;
+  const country = item.country;
   const facts = [
     ['Durée', [item.days && item.days + ' j', item.hours && item.hours + ' h', item.minutes && item.minutes + ' min'].filter(Boolean).join(' '), 'duration'],
     ['Distance', item.distance && item.distance + ' km', 'distance'],

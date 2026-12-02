@@ -12,7 +12,7 @@ const inline = (bytes, type) => `data:image/${type};base64,${bytes.toString('bas
 
 async function coverImage(cover) {
   try {
-    const url = mediaUrl(cover?.data?.formats?.large || cover);
+    const url = mediaUrl(cover?.formats?.large || cover);
     if (!url?.startsWith(strapiUrl + '/uploads/')) return null;
     const response = await fetch(url, { signal: AbortSignal.timeout(5000), redirect: 'error' });
     if (response.ok) {

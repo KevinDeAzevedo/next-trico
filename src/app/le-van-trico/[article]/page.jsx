@@ -1,11 +1,11 @@
 import { notFound } from 'next/navigation';
 import { Story } from '@/components/editorial';
 import { cms, articlePath } from '@/lib/routes';
-import { entry } from '@/lib/strapi';
+import { first } from '@/lib/strapi';
 import { seo } from '@/lib/seo';
 
 async function article(params) {
-  const item = await entry(cms.article((await params).article));
+  const item = await first(cms.article((await params).article));
   if (!item) notFound();
   return item;
 }

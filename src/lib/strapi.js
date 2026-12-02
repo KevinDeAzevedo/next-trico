@@ -27,6 +27,12 @@ export async function entry(path) {
   return (await read(path)).data;
 }
 
+// First match of a filtered collection query (e.g. lookup by slug).
+export async function first(path) {
+  const { data } = await read(path);
+  return (Array.isArray(data) ? data[0] : data) ?? null;
+}
+
 export async function collection(path) {
   const first = await read(path);
   const count = first.meta?.pagination?.pageCount || 1;
